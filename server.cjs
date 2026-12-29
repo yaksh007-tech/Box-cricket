@@ -10,8 +10,8 @@ const crypto = require('crypto');
 const Razorpay = require('razorpay');
 
 const razorpay = new Razorpay({
-  key_id: 'rzp_test_T01br2Bnh2Rgp1',
-  key_secret: '35HVf4YzPFr5bmIXIRnDAMoc'
+  key_id: process.env.RAZORPAY_KEY_ID,
+  key_secret: process.env.RAZORPAY_KEY_SECRET
 });
 
 const app = express();
@@ -3506,7 +3506,7 @@ app.post('/api/payment/create-order', async (req, res) => {
       orderId: order.id,
       amount: order.amount,
       currency: order.currency,
-      keyId: 'rzp_test_T01br2Bnh2Rgp1'
+      keyId: process.env.RAZORPAY_KEY_ID
     });
   } catch (err) {
     console.error('Razorpay create-order error:', err);
