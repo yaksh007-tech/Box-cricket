@@ -17,8 +17,8 @@ const razorpay = new Razorpay({
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-const JWT_SECRET = process.env.JWT_SECRET || 'box_cricket_secret_key_12345!@#';
-const BREVO_API_KEY = process.env.BREVO_API_KEY || '';
+const JWT_SECRET = process.env.JWT_SECRET;
+const BREVO_API_KEY = process.env.BREVO_API_KEY;
 
 // Initialize Firebase Admin SDK
 const admin = require('firebase-admin');
@@ -143,11 +143,11 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // MySQL connection parameters
 const dbConfig = {
-  host: process.env.DB_HOST || '127.0.0.1',
+  host: process.env.DB_HOST,
   port: process.env.DB_PORT || 3306,
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || 'Yaksh@1419',
-  database: process.env.DB_NAME || 'box_cricket'
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME
 };
 
 let dbPool = null;
