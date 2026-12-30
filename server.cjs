@@ -133,6 +133,39 @@ async function sendPushNotification(playerId, title, body, data = {}) {
   }
 }
 
+// Security headers on every response (API, static assets, SPA, /api-docs).
+// CSP allowlist is limited to the external origins this app actually uses:
+// Razorpay Checkout (script/iframe/API), Google Sign-In, Google Fonts, and
+// https: images (Unsplash + user-supplied venue image URLs + data: uploads).
+// 'unsafe-inline' script/style is required by the inline service-worker
+// registration in index.html, React inline styles, and Swagger UI.
+app.disable('x-powered-by');
+app.use((req, res, next) => {
+  res.setHeader('Content-Security-Policy', [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://checkout.razorpay.com https://*.razorpay.com https://accounts.google.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com https://*.razorpay.com",
+    "img-src 'self' data: blob: https:",
+    "font-src 'self' data: https://fonts.gstatic.com https://*.razorpay.com",
+    "connect-src 'self' https://*.razorpay.com https://accounts.google.com https://oauth2.googleapis.com",
+    "frame-src 'self' https://*.razorpay.com https://accounts.google.com",
+    "worker-src 'self' blob:",
+    "manifest-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self' https://*.razorpay.com https://accounts.google.com",
+    "frame-ancestors 'none'",
+    'upgrade-insecure-requests'
+  ].join('; '));
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self), payment=(self "https://checkout.razorpay.com" "https://api.razorpay.com"), clipboard-write=(self), usb=(), magnetometer=(), gyroscope=(), accelerometer=()');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  next();
+});
+
 app.use(cors());
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
