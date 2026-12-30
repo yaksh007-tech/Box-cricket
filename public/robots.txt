@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /api-docs
+
+Sitemap: https://box-cricket-ys3y.onrender.com/sitemap.xml
